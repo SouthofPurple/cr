@@ -52,8 +52,15 @@ class Parser {
     }
 
     private Expr conditional() {
-        Expr expr = comma();
+        Expr expr = expression();
 
+        if (match(QUESTION)) {
+            Token operatorCond = previous();
+            Expr ifTrue = expression();
+            Token operatorIfElse = consume(COLON, "Expect ':' following expression.");
+            Expr ifFalse = expression();
+            expr = new Expr.Ternary(expr, operatorCond, ifTrue, operatorIfElse, ifFalse);
+        }
         
         return expr;
     }

@@ -19,13 +19,13 @@ public class GenerateAst {
             "Grouping   :   Expr expression",
             "Literal    :   Object value",
             "Unary      :   Token operator, Expr right",
-            "Ternary    :   Expr condition, Token operator, Expr ifTrue, Token operator, Expr ifFalse"
+            "Ternary    :   Expr condition, Token operatorCond, Expr ifTrue, Token operatorIfElse, Expr ifFalse"
         ));
 
     }
 
     private static void defineAst(String outputDir, String basename, List<String> types) throws IOException {
-        String path = outputDir + "\\" + basename + ".java";
+        String path = outputDir + "/" + basename + ".java";
         PrintWriter writer = new PrintWriter(path, "UTF-8");
 
         writer.println("package craftinginterpreters.jlox;");
