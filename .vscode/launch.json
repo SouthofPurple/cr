@@ -9,7 +9,8 @@
             "name": "GenerateAst",
             "request": "launch",
             "mainClass": "craftinginterpreters.tool.GenerateAst",
-            "projectName": ""
+            "projectName": "",
+            "args": ["craftinginterpreters/jlox/Expr.java"]
         },
         {
             "type": "jdk",
